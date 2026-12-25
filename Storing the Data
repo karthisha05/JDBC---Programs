@@ -1,0 +1,43 @@
+package com.pack1;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+import java.sql.ResultSet;
+
+public class JdbcApp2
+{
+    String driver = "oracle.jdbc.OracleDriver";
+    String DBurl = "jdbc:oracle:thin:@//localhost:1521/FREEPDB1";
+    String uname = "karthisha";
+    String pwd = "karthisha";
+
+    void meth()
+    {
+        try
+        {
+            Class.forName(driver);
+
+            Connection con = DriverManager.getConnection(DBurl, uname, pwd);
+
+            Statement stm = con.createStatement();
+            
+            ResultSet rs = stm.executeQuery("select * from employee");
+          
+
+            System.out.println("Data stored in the database");
+
+            con.close();
+        }
+        catch(Exception e)
+        {
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args)
+    {
+        JdbcApp2 obj = new JdbcApp2();
+        obj.meth();
+    }
+}
